@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title></title>
+    </head>
+    <body>
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Log out</button>
+        </form>
+
+        {% if request.GET.success %}
+            <p style="color: green">Successfully paid</p>
+        {% elif request.GET.canceled %}
+            <p style="color: red">Canceled</p>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            {% for price in prices %}
+                <h3>{{ price.product.name }}</h3>
+                <p>{{ price.unit_amount }}</p>
+            <button type="submit" name="price_id" value="{{price.id}}">Buy</button>
+            {% endfor %}
+        </form>
+    </body>
+</html>
